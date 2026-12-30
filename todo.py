@@ -66,8 +66,7 @@ args = parser.parse_args()
 
 match args.command:
     case 'add':
-        p_cnt = cur.execute("SELECT COUNT(*) FROM todo WHERE priority==1 AND status==0").fetchone()[0]
-        if p_cnt >= 3:
+        if args.priority and cur.execute("SELECT COUNT(*) FROM todo WHERE priority==1 AND status==0").fetchone()[0] >= 3:
             print("已到优先任务上限，请先完成其他优先任务或调整优先级")
             res = cur.execute("SELECT * FROM todo WHERE priority==1").fetchall()
             print_tasks(res)
@@ -101,3 +100,6 @@ con.commit()
 con.close()
 
 # https://docs.python.org/zh-cn/3.11/library/argparse.html
+# https://docs.python.org/zh-cn/3/library/sqlite3.html
+# https://docs.python.org/zh-cn/3.11/library/datetime.html
+# https://github.com/hubery258/todo-cli
